@@ -80,11 +80,11 @@ importers:
         specifier: ^11.15.0
         version: 11.15.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       mongodb:
-        specifier: ^4.12.1
-        version: 4.17.2
+        specifier: ~7.9.1
+        version: 7.9.1(@aws-sdk/credential-providers@3.1107.0)(socks@2.8.9)
       mongoose:
-        specifier: ^6.13.15
-        version: 6.13.15
+        specifier: ^9.13.6
+        version: 9.13.6(@aws-sdk/credential-providers@3.1107.0)(socks@2.8.9)
       next:
         specifier: 15.5.31
         version: 15.5.31(@babel/core@7.29.7)(@types/node@18.11.9)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -1171,10 +1171,10 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mongodb-js/saslprep@1.1.9':
+  '@mongodb-js/saslprep@1.6.6':
     resolution:
       {
-        integrity: sha512-tVkljjeEaAhCqTzajSdgbQ6gE6f3oneVwa3iXR6csiEwXXOFsiC6Uh9iAjAhXPtqa/XMDHWjjeNH/77m/Yq2dw==,
+        integrity: sha512-8YBBSPM/akRk9Rw8UKWfI4v9vLsNVWq+93+Wp6eI4VW8gORXvht99dVQtAk7O5pX0YIxEMfXXi4XLIrJal7h6g==,
       }
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -1933,6 +1933,9 @@ packages:
         integrity: sha512-CyogUINxvi7C7LDsh8Syo6hVJOT9ckz4rG8dRZfTJ8r91HkMY59PnNooaj7WcHyxEkxPfBAmbgztZU+xTo76lg==,
       }
     engines: { node: '>=18.0.0' }
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.4.16':
     resolution:
@@ -1968,6 +1971,12 @@ packages:
         integrity: sha512-0JFs3V2y2M9tKW5na/qxe69Zv+uxLMO7QBbhxF/FHu/Gp2NFZAAL9tWl9PU02xxo07pb3G9FTyjNc6D5uZrJIg==,
       }
     engines: { node: '>=18.0.0' }
+
+  '@standard-schema/spec@1.1.0':
+    resolution:
+      {
+        integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==,
+      }
 
   '@storybook/addon-docs@10.6.11':
     resolution:
@@ -2293,10 +2302,10 @@ packages:
         integrity: sha512-CiJJvcRtIgzadHCYXw7dqEnMNRjhGZlYK05Mj9OyktqV8uVT8fD2BFOB7S1uwBE3Kj2Z+4UyPmFw/Ixgw/LAlA==,
       }
 
-  '@types/whatwg-url@8.2.2':
+  '@types/whatwg-url@13.0.0':
     resolution:
       {
-        integrity: sha512-FtQu10RWgn3D9U4aazdwIE2yzphmTJREDqNdODHrbrZmmMqI0vMheC/6NE/J1Yveaj8H+ela+YwWTjq5PGmuhA==,
+        integrity: sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==,
       }
 
   '@typescript-eslint/eslint-plugin@8.71.0':
@@ -2780,12 +2789,6 @@ packages:
       }
     engines: { node: 18 || 20 || >=22 }
 
-  base64-js@1.5.1:
-    resolution:
-      {
-        integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==,
-      }
-
   baseline-browser-mapping@2.11.13:
     resolution:
       {
@@ -2835,23 +2838,17 @@ packages:
     engines: { node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7 }
     hasBin: true
 
-  bson@4.7.2:
+  bson@7.4.0:
     resolution:
       {
-        integrity: sha512-Ry9wCtIZ5kGqkJoi6aD8KjxFZEx78guTQDnpXWiNthsxzrxAK/i8E6pCHAIZTbaEFWcOCvbecMukfK7XUvyLpQ==,
+        integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==,
       }
-    engines: { node: '>=6.9.0' }
+    engines: { node: '>=20.19.0' }
 
   buffer-from@1.1.2:
     resolution:
       {
         integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==,
-      }
-
-  buffer@5.7.1:
-    resolution:
-      {
-        integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==,
       }
 
   bundle-name@4.1.1:
@@ -3970,12 +3967,6 @@ packages:
       }
     engines: { node: '>=0.10.0' }
 
-  ieee754@1.2.1:
-    resolution:
-      {
-        integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==,
-      }
-
   ignore@5.3.2:
     resolution:
       {
@@ -4388,12 +4379,12 @@ packages:
       }
     engines: { node: '>=4.0' }
 
-  kareem@2.5.1:
+  kareem@3.4.1:
     resolution:
       {
-        integrity: sha512-7jFxRVm+jD+rkq3kY0iZDJfsO2/t4BBPeEb2qKn2lR/9KhuksYk5hxzfRYWMPV8P/x2d0kHD306YyWLzjjH+uA==,
+        integrity: sha512-UlgCAFNAdk/HLSsbfkmbH8pJqpEN52Ek8RG53Ys1i3Q3gbCQruSrWpplZlgIGyDHX/LNoLW97ei3OG43s7UhUA==,
       }
-    engines: { node: '>=12.0.0' }
+    engines: { node: '>=18.0.0' }
 
   keyv@4.5.4:
     resolution:
@@ -4659,25 +4650,49 @@ packages:
         integrity: sha512-bOclZt8hkpuGgSSoG07PKmvzTizROilUTvLNyrMqvlC9snhs7y7GzjNWAVbISIOlhCP1T14rH1PDAV9iNyBq/w==,
       }
 
-  mongodb-connection-string-url@2.6.0:
+  mongodb-connection-string-url@7.0.3:
     resolution:
       {
-        integrity: sha512-WvTZlI9ab0QYtTYnuMLgobULWhokRjtC7db9LtcVfJ+Hsnyr5eo6ZtNAt3Ly24XZScGMelOcGtm7lSn0332tPQ==,
+        integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==,
       }
+    engines: { node: '>=20.19.0' }
 
-  mongodb@4.17.2:
+  mongodb@7.9.1:
     resolution:
       {
-        integrity: sha512-mLV7SEiov2LHleRJPMPrK2PMyhXFZt2UQLC4VD4pnth3jMjYKHhtqfwwkkvS/NXuo/Fp3vbhaNcXrIDaLRb9Tg==,
+        integrity: sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==,
       }
-    engines: { node: '>=12.9.0' }
+    engines: { node: '>=20.19.0' }
+    peerDependencies:
+      '@aws-sdk/credential-providers': 3.1107.0
+      '@mongodb-js/zstd': ^7.0.0
+      gcp-metadata: ^7.0.1
+      kerberos: ^7.0.0
+      mongodb-client-encryption: ^7.2.0
+      snappy: ^7.3.2
+      socks: 2.8.9
+    peerDependenciesMeta:
+      '@aws-sdk/credential-providers':
+        optional: true
+      '@mongodb-js/zstd':
+        optional: true
+      gcp-metadata:
+        optional: true
+      kerberos:
+        optional: true
+      mongodb-client-encryption:
+        optional: true
+      snappy:
+        optional: true
+      socks:
+        optional: true
 
-  mongoose@6.13.15:
+  mongoose@9.13.6:
     resolution:
       {
-        integrity: sha512-1Ii3QoMK9Ndu3mAGXwa82FV7NYff9Qg5p2JspNTzUCuvbm2YyTlrEFqehUNa0UeVzGd42rdpJ8qlHO9wnBjJOQ==,
+        integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==,
       }
-    engines: { node: '>=12.0.0' }
+    engines: { node: '>=20.19.0' }
 
   motion-dom@11.14.3:
     resolution:
@@ -4698,12 +4713,12 @@ packages:
       }
     engines: { node: '>=4.0.0' }
 
-  mquery@4.0.4:
+  mquery@6.0.1:
     resolution:
       {
-        integrity: sha512-L98XAumGC8qNT/YgxIvlvvMwxW1ZmbFA9RAlNCVF08iouv2ebWoV1Pyo9tQEMInHHxbW0BQ9GfxEjyDd4v/Uww==,
+        integrity: sha512-/Nijmq3JcpHwDM+5CwBp5yEl6fUa6jLsIhPsoQywlGXU/ZrKIvSpBzfaGnW9BLqcne/CoUwd1ch7MRqptDgFTA==,
       }
-    engines: { node: '>=12.0.0' }
+    engines: { node: '>=20.19.0' }
 
   mri@1.2.0:
     resolution:
@@ -5634,10 +5649,10 @@ packages:
       }
     engines: { node: '>= 0.4' }
 
-  sift@16.0.1:
+  sift@17.1.4:
     resolution:
       {
-        integrity: sha512-Wv6BjQ5zbhW7VFefWusVP33T/EM0vYikCaQ2qR8yULbsilAT8/wQaXvuQ3ptGLpoKx+lihJE3y2UTgKDyyNHZQ==,
+        integrity: sha512-/OIVvj9Ts1mFwTYzW09YODMPeIOnDoigMOvKSIN44OmaCyhuCH/05UPF45XW7Ax0snmzDzCzdlSYqvqsn8+sIg==,
       }
 
   signal-exit@3.0.7:
@@ -5957,12 +5972,12 @@ packages:
         integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==,
       }
 
-  tr46@3.0.0:
+  tr46@6.0.0:
     resolution:
       {
-        integrity: sha512-l7FvfAHlcmulp8kr+flpQZmVwtu7nfRV7NZujtN0OqES8EL4O4e0qqzL0DC5gAvx/ZC/9lk6rhcUwYvkBnBnYA==,
+        integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==,
       }
-    engines: { node: '>=12' }
+    engines: { node: '>=20' }
 
   tree-kill@1.2.2:
     resolution:
@@ -6221,12 +6236,12 @@ packages:
         integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==,
       }
 
-  webidl-conversions@7.0.0:
+  webidl-conversions@8.0.1:
     resolution:
       {
-        integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==,
+        integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==,
       }
-    engines: { node: '>=12' }
+    engines: { node: '>=20' }
 
   webpack-sources@3.5.1:
     resolution:
@@ -6254,12 +6269,12 @@ packages:
       webpack-cli:
         optional: true
 
-  whatwg-url@11.0.0:
+  whatwg-url@15.1.0:
     resolution:
       {
-        integrity: sha512-RKT8HExMpoYx4igMiVMY83lN6UeITKJlBQ+vR/8ZJ8OCdSiN3RwCq+9gH0+Xzj0+5IrM6i4j/6LuvzbZIQgEcQ==,
+        integrity: sha512-2ytDk0kiEj/yu90JOAp44PVPUkO9+jVhyf+SybKlRHSDlvOOZhdPIrr7xTH64l4WixO2cP+wQIcgujkGBPPz6g==,
       }
-    engines: { node: '>=12' }
+    engines: { node: '>=20' }
 
   whatwg-url@5.0.0:
     resolution:
@@ -7036,10 +7051,9 @@ snapshots:
       '@types/react': 18.0.25
       react: 19.0.0
 
-  '@mongodb-js/saslprep@1.1.9':
+  '@mongodb-js/saslprep@1.6.6':
     dependencies:
       sparse-bitfield: 3.0.3
-    optional: true
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
@@ -7386,6 +7400,8 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@standard-schema/spec@1.1.0': {}
+
   '@storybook/addon-docs@10.6.11(@types/react-dom@18.0.9)(@types/react@18.0.25)(storybook@10.6.11(@types/react@18.0.25)(prettier@2.8.8)(react@19.0.0))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@18.0.25)(react@19.0.0)
@@ -7612,9 +7628,8 @@ snapshots:
 
   '@types/webidl-conversions@7.0.3': {}
 
-  '@types/whatwg-url@8.2.2':
+  '@types/whatwg-url@13.0.0':
     dependencies:
-      '@types/node': 18.11.9
       '@types/webidl-conversions': 7.0.3
 
   '@typescript-eslint/eslint-plugin@8.71.0(@typescript-eslint/parser@8.71.0(eslint@8.57.1)(typescript@5.9.3))(eslint@8.57.1)(typescript@5.9.3)':
@@ -7974,8 +7989,6 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  base64-js@1.5.1: {}
-
   baseline-browser-mapping@2.11.13: {}
 
   binary-extensions@2.3.0: {}
@@ -8004,16 +8017,9 @@ snapshots:
       node-releases: 2.0.53
       update-browserslist-db: 1.3.1(browserslist@4.28.7)
 
-  bson@4.7.2:
-    dependencies:
-      buffer: 5.7.1
+  bson@7.4.0: {}
 
   buffer-from@1.1.2: {}
-
-  buffer@5.7.1:
-    dependencies:
-      base64-js: 1.5.1
-      ieee754: 1.2.1
 
   bundle-name@4.1.1:
     dependencies:
@@ -8823,8 +8829,6 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  ieee754@1.2.1: {}
-
   ignore@5.3.2: {}
 
   ignore@7.0.11: {}
@@ -8851,7 +8855,8 @@ snapshots:
       hasown: 2.0.4
       side-channel: 1.1.1
 
-  ip-address@10.7.6: {}
+  ip-address@10.7.6:
+    optional: true
 
   is-array-buffer@3.0.4:
     dependencies:
@@ -9028,7 +9033,7 @@ snapshots:
       object.assign: 4.1.5
       object.values: 1.2.0
 
-  kareem@2.5.1: {}
+  kareem@3.4.1: {}
 
   keyv@4.5.4:
     dependencies:
@@ -9089,8 +9094,7 @@ snapshots:
 
   math-intrinsics@1.1.0: {}
 
-  memory-pager@1.5.0:
-    optional: true
+  memory-pager@1.5.0: {}
 
   merge-stream@2.0.0: {}
 
@@ -9138,31 +9142,37 @@ snapshots:
 
   module-alias@2.3.4: {}
 
-  mongodb-connection-string-url@2.6.0:
+  mongodb-connection-string-url@7.0.3:
     dependencies:
-      '@types/whatwg-url': 8.2.2
-      whatwg-url: 11.0.0
+      '@types/whatwg-url': 13.0.0
+      whatwg-url: 15.1.0
 
-  mongodb@4.17.2:
+  mongodb@7.9.1(@aws-sdk/credential-providers@3.1107.0)(socks@2.8.9):
     dependencies:
-      bson: 4.7.2
-      mongodb-connection-string-url: 2.6.0
-      socks: 2.8.9
+      '@mongodb-js/saslprep': 1.6.6
+      bson: 7.4.0
+      mongodb-connection-string-url: 7.0.3
     optionalDependencies:
       '@aws-sdk/credential-providers': 3.1107.0
-      '@mongodb-js/saslprep': 1.1.9
+      socks: 2.8.9
 
-  mongoose@6.13.15:
+  mongoose@9.13.6(@aws-sdk/credential-providers@3.1107.0)(socks@2.8.9):
     dependencies:
-      bson: 4.7.2
-      kareem: 2.5.1
-      mongodb: 4.17.2
+      '@standard-schema/spec': 1.1.0
+      kareem: 3.4.1
+      mongodb: 7.9.1(@aws-sdk/credential-providers@3.1107.0)(socks@2.8.9)
       mpath: 0.9.0
-      mquery: 4.0.4
+      mquery: 6.0.1
       ms: 2.1.3
-      sift: 16.0.1
+      sift: 17.1.4
     transitivePeerDependencies:
-      - supports-color
+      - '@aws-sdk/credential-providers'
+      - '@mongodb-js/zstd'
+      - gcp-metadata
+      - kerberos
+      - mongodb-client-encryption
+      - snappy
+      - socks
 
   motion-dom@11.14.3: {}
 
@@ -9170,11 +9180,7 @@ snapshots:
 
   mpath@0.9.0: {}
 
-  mquery@4.0.4:
-    dependencies:
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
+  mquery@6.0.1: {}
 
   mri@1.2.0: {}
 
@@ -9853,16 +9859,18 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  sift@16.0.1: {}
+  sift@17.1.4: {}
 
   signal-exit@3.0.7: {}
 
-  smart-buffer@4.2.0: {}
+  smart-buffer@4.2.0:
+    optional: true
 
   socks@2.8.9:
     dependencies:
       ip-address: 10.7.6
       smart-buffer: 4.2.0
+    optional: true
 
   source-map-js@1.2.2: {}
 
@@ -9876,7 +9884,6 @@ snapshots:
   sparse-bitfield@3.0.3:
     dependencies:
       memory-pager: 1.5.0
-    optional: true
 
   spawn-command@0.0.2: {}
 
@@ -10081,7 +10088,7 @@ snapshots:
 
   tr46@0.0.3: {}
 
-  tr46@3.0.0:
+  tr46@6.0.0:
     dependencies:
       punycode: 2.3.1
 
@@ -10244,7 +10251,7 @@ snapshots:
 
   webidl-conversions@3.0.1: {}
 
-  webidl-conversions@7.0.0: {}
+  webidl-conversions@8.0.1: {}
 
   webpack-sources@3.5.1: {}
 
@@ -10286,10 +10293,10 @@ snapshots:
       - postcss
       - uglify-js
 
-  whatwg-url@11.0.0:
+  whatwg-url@15.1.0:
     dependencies:
-      tr46: 3.0.0
-      webidl-conversions: 7.0.0
+      tr46: 6.0.0
+      webidl-conversions: 8.0.1
 
   whatwg-url@5.0.0:
     dependencies:

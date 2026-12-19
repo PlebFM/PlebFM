@@ -2,6 +2,11 @@ import { ServerApiVersion } from 'mongodb';
 import mongoose, { ConnectOptions } from 'mongoose';
 import { NextApiRequest, NextApiResponse } from 'next';
 
+// Mongoose 7+ defaults strictQuery to false, which passes filter keys that
+// are not in the schema through to MongoDB. Keep the Mongoose 6 behaviour:
+// handlers such as GET /api/hosts use request input as a filter.
+mongoose.set('strictQuery', true);
+
 const connectDB =
   (handler: any) => async (req: NextApiRequest, res: NextApiResponse) => {
     if (mongoose.connections[0].readyState) {
@@ -16,8 +21,6 @@ const connectDB =
       );
     }
     await mongoose.connect(connectString, {
-      useUnifiedTopology: true,
-      useNewUrlParser: true,
       serverApi: ServerApiVersion.v1,
     } as ConnectOptions);
 
