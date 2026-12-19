@@ -1,12 +1,19 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import connectDB from '../../middleware/mongodb';
 import Hosts, { Host } from '../../models/Host';
-import { PUBLIC_HOST_PROJECTION, toPublicHost } from '../../lib/publicHost';
+import {
+  PUBLIC_HOST_PROJECTION,
+  PublicHost,
+  toPublicHost,
+} from '../../lib/publicHost';
 
 export const handler = async (req: NextApiRequest, res: NextApiResponse) => {
   // Gets list of hosts
   if (req.method === 'GET') {
-    const hosts: Host[] = await Hosts.find(req.query, PUBLIC_HOST_PROJECTION);
+    const hosts: PublicHost[] = await Hosts.find(
+      req.query,
+      PUBLIC_HOST_PROJECTION,
+    );
     return res
       .status(200)
       .send({ success: true, hosts: hosts.map(toPublicHost) });
